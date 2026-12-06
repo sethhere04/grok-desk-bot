@@ -1,0 +1,50 @@
+# Example Wrangler config for Grok Desk Bot (Cloudflare Worker + one Durable Object).
+# Copy to wrangler.toml (git-ignored) and edit the placeholders before `npm run deploy`.
+# No account IDs, zone IDs or hostnames of mine are in this file.
+name = "grok-desk-bot"
+main = "src/index.ts"
+compatibility_date = "2026-10-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Public hostname as a Workers Custom Domain. Replace with a hostname on a zone in your Cloudflare account.
+# For workers.dev instead: delete `routes`, and set workers_dev = true.
+routes = [{ pattern = "desk.example.com", custom_domain = true }]
+workers_dev = false
+preview_urls = false
+
+# Wake-word runtime and models, served as Workers static assets (binary, not committed; see README).
+# run_worker_first keeps every request going through src/index.ts, which serves only allowlisted /face/wake/* files.
+[assets]
+directory = "./wake-assets"
+binding = "ASSETS"
+run_worker_first = true
+
+[[durable_objects.bindings]]
+name = "DESK"
+class_name = "Desk"
+
+# SQLite-backed Durable Object: the only kind available on the Workers Free plan.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Desk"]
+
+[vars]
+# Serve the browser face at /face and the kitchen dashboard at /family. Set to "false" to make both 404.
+FACE_ENABLED = "true"
+# Location for the /family weather card (Open-Meteo, no key). Optional; defaults to New York, NY.
+WEATHER_LAT = "40.71"
+WEATHER_LON = "-74.01"
+WEATHER_PLACE = "New York, NY"
+
+# Secrets are never in this file. Set them with `npx wrangler secret put <NAME>`:
+#   MCP_TOKEN, DEVICE_TOKENS (JSON {"device_id":"token"}), FACE_TOKEN, FAMILY_FACE_TOKEN,
+#   and optionally HA_READ_TOKEN, HA_STATE_TOKEN, HA_EXTERNAL_URL, HA_TTS_TOKEN,
+#   GROKBOT_WEBHOOK_URL, GROKBOT_WEBHOOK_KEY, FAMILY_WEBHOOK_URL, FAMILY_WEBHOOK_KEY.
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+# Only the Worker's own redacted console lines; no per-request invocation records.
+invocation_logs = false

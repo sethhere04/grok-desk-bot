@@ -1,0 +1,38 @@
+{
+  "name": "grok-desk-bot-cloud",
+  "version": "1.16.1",
+  "description": "Grok Desk Bot on Cloudflare: MCP endpoint + display WebSocket hub (Worker + one Durable Object)",
+  "scripts": {
+    "build:face": "node scripts/build-face.mjs",
+    "build:wake": "node scripts/build-wake.mjs",
+    "fetch:wake-models": "node scripts/fetch-wake-models.mjs",
+    "smoke:wake": "node scripts/wake-smoke.mjs",
+    "check:face": "node scripts/build-face.mjs --check",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run check:face && vitest run && vitest run --config vitest.node.config.ts",
+    "dev": "npm run build:face && wrangler dev --ip 127.0.0.1 --port 8787",
+    "deploy": "npm run build:face && npm run build:wake && npm run typecheck && wrangler deploy",
+    "types": "wrangler types"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@cfworker/json-schema": "^4.1.1",
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.4.0",
+    "@vitest/runner": "^4.1.11",
+    "@vitest/snapshot": "^4.1.11",
+    "onnxruntime-web": "^1.23.0",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.11",
+    "wrangler": "^4.149.0",
+    "ws": "^8.22.0"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}

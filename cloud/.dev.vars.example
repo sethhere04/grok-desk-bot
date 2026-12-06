@@ -1,0 +1,16 @@
+# Local `wrangler dev` only. Copy to .dev.vars (git-ignored). In production use `wrangler secret put <NAME>`.
+# Generate each value with: openssl rand -hex 32   (every secret must be different and at least 32 chars)
+MCP_TOKEN=replace-me-run-openssl-rand-hex-32-mcp
+DEVICE_TOKENS={"desk-01":"replace-me-run-openssl-rand-hex-32-desk"}
+FACE_TOKEN=replace-me-run-openssl-rand-hex-32-face
+FAMILY_FACE_TOKEN=replace-me-run-openssl-rand-hex-32-family
+
+# Optional integrations (leave unset to keep them off):
+# HA_READ_TOKEN=            read-only token for GET /api/last-reply and /api/health
+# HA_STATE_TOKEN=           token for POST /api/face-state
+# HA_EXTERNAL_URL=          https URL of your Home Assistant, for Home Assistant Cloud TTS on /tts
+# HA_TTS_TOKEN=             long-lived Home Assistant token used only for /tts
+# GROKBOT_WEBHOOK_URL=      webhook URL of a routine that answers /ask
+# GROKBOT_WEBHOOK_KEY=
+# FAMILY_WEBHOOK_URL=       webhook URL for the Family bot
+# FAMILY_WEBHOOK_KEY=

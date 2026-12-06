@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" data-family="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Family">
+<meta name="theme-color" content="#F3E8D8" id="theme-color">
+<title>Family</title>
+<link rel="stylesheet" href="/family/family.css">
+</head>
+<body>
+  <div id="app" class="disconnected">
+    <header id="top">
+      <div id="brand">
+        <div id="brand-row">
+          <h1>Family</h1>
+          <span id="conn" class="conn-wait" title="Connection"><span class="dot"></span><span id="conn-label">connecting</span></span>
+        </div>
+        <div id="clock">–</div>
+        <div id="date">–</div>
+      </div>
+      <div id="weather" hidden>
+        <div id="weather-now">
+          <span id="weather-icon" aria-hidden="true"></span>
+          <span id="weather-temp"></span>
+        </div>
+        <div id="weather-meta">
+          <div id="weather-summary"></div>
+          <div id="weather-range"></div>
+          <div id="weather-place">Weather</div>
+        </div>
+      </div>
+      <div id="top-actions">
+        <button id="mute-btn" type="button" title="Mute spoken replies" aria-label="Mute spoken replies" aria-pressed="false"><svg class="ico ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none"/></svg><svg class="ico ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none"/></svg></button>
+        <button id="setup-btn" type="button" title="Connection settings" aria-label="Connection settings"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" fill="none"/></svg></button>
+      </div>
+    </header>
+
+    <div id="timer-strip" aria-label="Timers" hidden></div>
+
+    <section id="carousel" aria-label="Highlights" aria-roledescription="carousel">
+      <div id="slides"></div>
+      <div id="slide-dots" aria-hidden="true"></div>
+    </section>
+
+    <section id="talk" aria-label="Talk to Family">
+      <div id="talk-head">
+        <h2>Ask Family</h2>
+        <p id="talk-hint">Type a question, or tap Hey Grok to talk.</p>
+      </div>
+      <form id="askbar" autocomplete="off">
+        <input id="ask-input" maxlength="500" placeholder="Ask Family…" spellcheck="true" enterkeyhint="send" aria-label="Message to Family">
+        <button id="ask-send" type="submit">Send</button>
+      </form>
+      <div id="status" hidden></div>
+    </section>
+
+    <section id="bot-board" aria-label="Bot board">
+      <h2>Bot board</h2>
+      <div id="bot-tiles"></div>
+      <div id="bot-empty">Nothing posted yet. Bots can pin updates here.</div>
+    </section>
+
+    <section id="boards">
+      <div id="asks" class="board">
+        <h2>Recent asks</h2>
+        <div id="ask-list"></div>
+        <div id="ask-empty">Nothing asked yet. Tap Hey Grok or type a question.</div>
+      </div>
+      <div class="board placeholder" id="calendar-card">
+        <h2>Calendar</h2>
+        <p>Coming soon</p>
+        <p class="hint">Today’s plans will show up here.</p>
+      </div>
+      <div class="board placeholder" id="grocery-card">
+        <h2>Grocery List</h2>
+        <p>Coming soon</p>
+        <p class="hint">The family list will show up here.</p>
+      </div>
+    </section>
+  </div>
+
+  <div id="convo" hidden>
+    <div id="convo-clock"></div>
+    <div id="convo-timers" hidden></div>
+    <div id="convo-main">
+      <canvas id="convo-face" width="480" height="320" aria-hidden="true"></canvas>
+      <div id="convo-bot"></div>
+      <div id="convo-status"></div>
+      <div id="convo-captions">
+        <div id="convo-you" hidden></div>
+        <div id="convo-reply" hidden></div>
+      </div>
+    </div>
+    <aside id="convo-card" hidden>
+      <div id="convo-card-sender"></div>
+      <h2 id="convo-card-title"></h2>
+      <div id="convo-card-body"></div>
+    </aside>
+  </div>
+
+  <div id="ambient" hidden>
+    <div id="ambient-inner">
+      <div id="ambient-clock">–</div>
+      <div id="ambient-date"></div>
+      <div id="ambient-weather" hidden>
+        <span id="ambient-weather-icon" aria-hidden="true"></span>
+        <span id="ambient-weather-temp"></span>
+        <span id="ambient-weather-summary"></span>
+      </div>
+      <div id="ambient-timers" hidden></div>
+    </div>
+  </div>
+
+  <div id="toast" hidden role="status">
+    <div id="toast-sender"></div>
+    <div id="toast-title"></div>
+    <div id="toast-body"></div>
+  </div>
+
+  <div id="talk-src" role="group" aria-label="Hey Grok uses" hidden>
+    <button type="button" data-v="ipad" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5" fill="none"/><path d="M11 18.5h2" fill="none"/></svg>iPad</button>
+    <button type="button" data-v="dot" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="9" rx="8.5" ry="3.5" fill="none"/><path d="M3.5 9v6c0 1.9 3.8 3.5 8.5 3.5s8.5-1.6 8.5-3.5V9" fill="none"/></svg>Echo</button>
+  </div>
+
+  <button id="hey-btn" type="button" aria-label="Talk to Grok through the Echo" title="Talk to Grok through the Echo">
+    <span class="hey-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" fill="none"/></svg></span>
+    <span id="hey-label">Hey Grok</span>
+  </button>
+
+  <div id="timer-alert" hidden role="alertdialog" aria-labelledby="timer-alert-title">
+    <div id="timer-alert-card">
+      <div id="timer-alert-kind">Timer done</div>
+      <h2 id="timer-alert-title"></h2>
+      <div id="timer-alert-hint">Tap anywhere to stop</div>
+    </div>
+  </div>
+
+  <div id="board-alert" hidden>
+    <div id="board-alert-card" role="status">
+      <div id="board-alert-sender"></div>
+      <h2 id="board-alert-title"></h2>
+      <div id="board-alert-body"></div>
+    </div>
+  </div>
+
+  <div id="show" hidden>
+    <div id="show-card" role="dialog" aria-modal="true" aria-labelledby="show-title">
+      <div id="show-sender"></div>
+      <h2 id="show-title"></h2>
+      <div id="show-body"></div>
+      <button type="button" id="show-dismiss">Dismiss</button>
+    </div>
+  </div>
+
+  <div id="setup" hidden>
+    <form id="setup-form" autocomplete="off">
+      <h1>Connect this screen</h1>
+      <label>Host <input id="setup-host" name="host" placeholder="desk.example.com" spellcheck="false"></label>
+      <label>Display token (FAMILY_FACE_TOKEN) <input id="setup-token" name="token" type="password" spellcheck="false"></label>
+      <label>Device id <input id="setup-device" name="device" value="family-face" spellcheck="false"></label>
+      <div id="setup-error"></div>
+      <div class="row"><button type="button" id="setup-forget">Forget</button><button type="submit">Connect</button></div>
+      <div class="note">Stored only in this browser (localStorage). A one-time ?token=… is saved and then removed from the address bar.</div>
+    </form>
+  </div>
+  <script src="/face/engine.js"></script>
+  <script src="/family/convo-state.js"></script>
+  <script src="/family/hub-state.js"></script>
+  <script src="/family/ipad-call.js"></script>
+  <script src="/family/app.js"></script>
+</body>
+</html>

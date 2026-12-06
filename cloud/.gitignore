@@ -1,0 +1,8 @@
+node_modules/
+.dev.vars
+.wrangler/
+wrangler.toml
+*.log
+# copied/downloaded by `npm run build:wake` / `npm run fetch:wake-models`; not committed
+wake-assets/face/wake/ort*
+wake-assets/face/wake/*.onnx

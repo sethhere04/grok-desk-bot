@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grok Desk Bot face</title>
+<link rel="stylesheet" href="/face/face.css">
+</head>
+<body>
+  <!-- 480x320 logical landscape stage, scaled to fit the window (same canvas size as the ESP32-S3 panel). -->
+  <div id="stage" class="disconnected">
+    <canvas id="face" width="480" height="320" aria-label="robot face"></canvas>
+    <div id="hud-tl"><span id="conn" class="conn-wait"><span class="dot"></span><span id="conn-label">connecting</span></span></div>
+    <div id="hud-tr"><span id="wake-ind" hidden title="Listening for the wake word">👂</span><span id="origin" class="origin-unknown" hidden></span></div>
+    <div id="caption"></div>
+    <div id="sender-caption"><span id="sender-dot"></span><span id="sender-name"></span></div>
+    <div id="hud-bottom"><span id="state-label">idle</span> · <span id="expr-label">neutral</span> · seq <span id="seq">0</span></div>
+    <div id="you" hidden><span class="you-label">You:</span> <span id="you-text"></span></div>
+    <div id="audio-ctl">
+      <button id="voice-btn" type="button" title="Voice: AI (tap to change)" aria-label="Voice">✨ AI</button>
+      <button id="sounds-btn" type="button" title="Sounds on" aria-label="Sounds" aria-pressed="true">♪</button>
+    </div>
+    <button id="mute-btn" type="button" title="Mute spoken replies" aria-label="Mute spoken replies" aria-pressed="false">🔊</button>
+    <form id="askbar" autocomplete="off">
+      <button id="mic-btn" type="button" title="Hold to talk" aria-label="Hold to talk">🎤</button>
+      <input id="ask-input" maxlength="500" placeholder="Ask Grok Bot…" spellcheck="true" enterkeyhint="send" aria-label="Message to Grok Bot">
+      <button id="ask-send" type="submit" aria-label="Send">➤</button>
+    </form>
+    <button id="setup-btn" type="button" title="Connection settings" aria-label="Connection settings">⚙</button>
+    <div id="notify" hidden>
+      <div id="notify-card">
+        <div id="notify-head"><span id="notify-sender"><span id="notify-mono"></span><span id="notify-sender-name"></span></span><span id="notify-more"></span></div>
+        <div id="notify-title"></div>
+        <div id="notify-body"></div>
+        <div id="notify-bar"><div id="notify-progress"></div></div>
+        <div id="notify-hint" hidden>tap to dismiss</div>
+      </div>
+    </div>
+    <div id="history" hidden>
+      <div id="history-head"><span>Recent</span><button id="history-close" type="button" aria-label="Close history">×</button></div>
+      <div id="chat-wrap" hidden><div class="sec">Conversation</div><ul id="chat-list"></ul><div class="sec">Cards</div></div>
+      <ul id="history-list"></ul>
+      <div id="history-empty" hidden>No cards yet.</div>
+    </div>
+    <div id="setup" hidden>
+      <form id="setup-form" autocomplete="off">
+        <h1>Connect this face</h1>
+        <label>Host <input id="setup-host" name="host" placeholder="desk.example.com" spellcheck="false"></label>
+        <label>Display token (FACE_TOKEN) <input id="setup-token" name="token" type="password" spellcheck="false"></label>
+        <label>Device id <input id="setup-device" name="device" value="browser-face" spellcheck="false"></label>
+        <label>Local voice URL (optional) <input id="setup-localtts" name="localtts" placeholder="http://127.0.0.1:8790/api/tts" spellcheck="false"></label>
+        <label class="check" id="setup-wake-row"><input id="setup-wake" type="checkbox"> Wake word: say “hey jarvis” (keeps the mic on while the screen is on)</label>
+        <label class="check" id="setup-followup-row"><input id="setup-followup" type="checkbox"> Keep listening after replies (say “that’s all” to stop)</label>
+        <label class="check" id="setup-barge-row"><input id="setup-barge" type="checkbox"> Interrupt by talking over a reply (needs wake word on; test it, speakers can trigger it)</label>
+        <label class="check"><input id="setup-transcript" type="checkbox"> Show what I said as text</label>
+        <div class="note" id="setup-wake-note" hidden></div>
+        <div id="setup-error"></div>
+        <div class="row"><button type="button" id="setup-forget">Forget</button><button type="submit">Connect</button></div>
+        <div class="note">Stored only in this browser (localStorage). The token is sent in the first WebSocket message, never in the URL.</div>
+      </form>
+    </div>
+  </div>
+  <script src="/face/engine.js"></script>
+  <script src="/face/audio.js"></script>
+  <script src="/face/wake.js"></script>
+  <script src="/face/app.js"></script>
+</body>
+</html>
